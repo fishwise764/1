@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用 WorkBuddy 做出你的第一个能收钱的网站｜9.9 元模板包</title>
+<meta name="description" content="9.9 元 WorkBuddy 建站模板包：需求清单 PDF、部署 10 步截图、3 个页面结构。不会代码也能做出能收钱的网站。">
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#f8fafc;
+    --surface-2:#f1f5f9;
+    --text:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --primary:#4f46e5;
+    --primary-dark:#4338ca;
+    --primary-soft:#eef2ff;
+    --accent:#f59e0b;
+    --accent-dark:#d97706;
+    --accent-soft:#fffbeb;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,23,42,.06);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:72px;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  .container{width:100%;max-width:640px;margin:0 auto;padding:0 20px}
+  .container-narrow{max-width:600px}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .brand-mark{
+    width:28px;height:28px;border-radius:9px;
+    background:linear-gradient(135deg,var(--primary),#7c3aed);
+    color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;
+  }
+  .header-cta{
+    font-size:13px;font-weight:700;color:var(--primary);
+    border:1px solid #c7d2fe;border-radius:999px;padding:7px 14px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;
+    padding:13px 22px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+    text-align:center;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.25)}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--surface)}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(245,158,11,.28)}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .btn-lg{width:100%;font-size:16px;padding:16px 24px}
+  .btn svg{width:17px;height:17px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:52px 0 60px;
+    background:radial-gradient(900px 460px at 50% -12%,#eef2ff 0%,#ffffff 68%);
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;color:var(--primary);
+    background:var(--primary-soft);border:1px solid #dde3ff;
+    border-radius:999px;padding:6px 12px;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(28px,7.6vw,44px);line-height:1.28;font-weight:800;letter-spacing:-.02em;
+  }
+  .hero h1 .hl{color:var(--primary)}
+  .hero-sub{margin-top:16px;font-size:16px;color:var(--muted);max-width:34em}
+  .hero-actions{margin-top:28px;display:grid;gap:12px}
+  .hero-points{
+    list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;
+    font-size:13px;color:var(--muted);
+  }
+  .hero-points li{display:flex;align-items:center;gap:6px}
+  .hero-points svg{width:15px;height:15px;color:#16a34a}
+
+  /* Browser mock */
+  .hero-visual{margin-top:40px}
+  .mock-window{
+    position:relative;background:#fff;border:1px solid var(--line);
+    border-radius:14px;box-shadow:0 24px 50px rgba(15,23,42,.12);overflow:hidden;
+  }
+  .mock-bar{
+    height:34px;background:var(--surface-2);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:6px;padding:0 12px;
+  }
+  .mock-bar i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+  .mock-bar i:first-child{background:#f87171}
+  .mock-bar i:nth-child(2){background:#fbbf24}
+  .mock-bar i:nth-child(3){background:#34d399}
+  .mock-bar span{margin-left:10px;font-size:10px;color:#94a3b8;background:#fff;border-radius:5px;padding:3px 9px}
+  .mock-page{padding:20px 22px 26px}
+  .mock-nav{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8}
+  .mock-nav b{font-size:14px;color:var(--text)}
+  .mock-banner{
+    margin-top:18px;background:linear-gradient(135deg,var(--primary-soft),#faf5ff);
+    border-radius:10px;padding:22px 16px;text-align:center;
+    font-size:15px;font-weight:800;color:#3730a3;
+  }
+  .mock-line{height:8px;border-radius:5px;background:#eef2f7;margin-top:12px}
+  .mock-line.long{width:82%}
+  .mock-line.short{width:56%}
+  .mock-btn{
+    display:inline-block;margin-top:16px;background:var(--primary);color:#fff;
+    font-size:11px;font-weight:700;border-radius:7px;padding:8px 16px;
+  }
+  .mock-prod{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .mock-prod div{height:46px;border-radius:8px;background:var(--surface-2)}
+  .mock-toast{
+    position:absolute;right:12px;bottom:14px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 8px 24px rgba(15,23,42,.14);
+    padding:9px 13px;font-size:11px;font-weight:700;color:#16a34a;
+    display:flex;align-items:center;gap:7px;
+  }
+  .mock-toast .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcfce7}
+
+  /* ---------- Sections ---------- */
+  .section{padding:72px 0}
+  .section-alt{background:var(--surface)}
+  .section-head{text-align:center;margin-bottom:34px}
+  .kicker{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;
+    color:var(--accent-dark);text-transform:uppercase;margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(23px,5.6vw,32px);line-height:1.3;letter-spacing:-.02em;font-weight:800}
+  .section-head p{margin-top:10px;color:var(--muted);font-size:15px}
+
+  .grid-3{display:grid;gap:14px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .icon-box{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+  .icon-box svg{width:22px;height:22px}
+  .tone-indigo{background:var(--primary-soft);color:var(--primary)}
+  .tone-amber{background:var(--accent-soft);color:var(--accent-dark)}
+  .tone-rose{background:#fff1f2;color:#e11d48}
+  .tone-blue{background:#eff6ff;color:#2563eb}
+  .tone-green{background:#ecfdf5;color:#059669}
+  .tone-violet{background:#f5f3ff;color:#7c3aed}
+  .card h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .card p{margin-top:8px;font-size:14px;color:var(--muted)}
+  .tag{
+    display:inline-block;margin-top:14px;font-size:11px;font-weight:700;color:var(--primary);
+    background:var(--primary-soft);border-radius:999px;padding:4px 10px;
+  }
+
+  /* ---------- Free hook ---------- */
+  .hook{padding-top:24px}
+  .hook-box{
+    background:linear-gradient(135deg,#f5f3ff,#fffbeb);
+    border:1px solid #e9e5ff;border-radius:20px;padding:26px 22px;
+  }
+  .hook-icon{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--primary);box-shadow:var(--shadow);margin-bottom:16px}
+  .hook-icon svg{width:22px;height:22px}
+  .hook-box h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .hook-box p.hook-desc{margin-top:8px;font-size:14px;color:#6b6485}
+  .lead-form{margin-top:20px}
+  .form-row{display:grid;gap:10px}
+  .lead-form input{
+    width:100%;font-family:inherit;font-size:15px;color:var(--text);
+    border:1px solid #ddd6fe;background:#fff;border-radius:11px;padding:13px 15px;outline:none;
+  }
+  .lead-form input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+  .lead-form input::placeholder{color:#a5a1b8}
+  .form-msg{display:none;margin-top:10px;font-size:13px;font-weight:600;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px 12px}
+  .form-msg.show{display:block}
+  .form-note{margin-top:8px;font-size:11px;color:#9a94ad}
+
+  /* ---------- Purchase ---------- */
+  .purchase-box{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 20px 50px rgba(15,23,42,.08);overflow:hidden;
+  }
+  .purchase-left{padding:28px 24px}
+  .price{display:flex;align-items:baseline;gap:2px;margin-top:14px;color:#ea580c}
+  .price .cur{font-size:22px;font-weight:800}
+  .price .num{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em}
+  .price .unit{font-size:14px;color:var(--muted);margin-left:6px}
+  .price-note{font-size:13px;color:var(--muted);margin-top:8px}
+  .buy-list{list-style:none;margin:20px 0 22px;display:grid;gap:10px}
+  .buy-list li{display:flex;align-items:center;gap:9px;font-size:14px}
+  .buy-list svg{width:17px;height:17px;color:#16a34a;flex:none}
+  .purchase-right{
+    border-top:1px dashed var(--line);background:var(--surface);
+    padding:26px 24px;text-align:center;
+  }
+  .qr-title{font-size:14px;font-weight:800}
+  .qr-placeholder{
+    width:190px;height:190px;margin:16px auto 0;
+    border:2px dashed #cbd5e1;border-radius:14px;background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    color:#94a3b8;
+  }
+  .qr-placeholder svg{width:44px;height:44px;color:#cbd5e1}
+  .qr-placeholder span{font-size:13px;font-weight:700;line-height:1.5}
+  .qr-placeholder small{font-size:10px;color:#b6c0cd}
+  .qr-img{width:190px;height:190px;object-fit:contain;margin:16px auto 0;border-radius:12px;background:#fff}
+  .qr-hint{margin-top:14px;font-size:12px;color:var(--muted)}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{display:grid;gap:12px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:17px 18px;padding-right:46px;
+    font-size:15px;font-weight:700;position:relative;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{
+    content:"";position:absolute;right:19px;top:50%;width:9px;height:9px;
+    border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+    transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
+  }
+  .faq-item[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  .faq-body{padding:0 18px 18px;font-size:14px;color:var(--muted)}
+  .faq-body strong{color:var(--text)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{padding:32px 0 40px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  .site-footer .brand{justify-content:center;margin-bottom:8px}
+  .site-footer p{font-size:12px;color:#94a3b8}
+
+  /* ---------- Sticky mobile CTA ---------- */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding:10px 20px;
+    transition:transform .25s ease,opacity .25s ease;
+  }
+  .sticky-cta.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+
+  /* ---------- Desktop ---------- */
+  @media (min-width:768px){
+    body{padding-bottom:0}
+    .container{max-width:1080px;padding:0 32px}
+    .container-narrow{max-width:720px}
+    .site-header .header-inner{height:68px}
+    .hero{padding:84px 0 92px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+    .hero-actions{display:flex;max-width:420px}
+    .hero-actions .btn{flex:1}
+    .hero-visual{margin-top:0}
+    .section{padding:104px 0}
+    .hook{padding-top:32px}
+    .grid-3{grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:26px}
+    .hook-box{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:34px 36px}
+    .hook-icon{margin-bottom:0}
+    .hook-copy .hook-icon{margin-bottom:14px}
+    .lead-form{margin-top:0}
+    .form-row{grid-template-columns:1fr auto}
+    .form-row input{min-width:0}
+    .form-row .btn{white-space:nowrap}
+    .purchase-box{display:grid;grid-template-columns:1.1fr .9fr}
+    .purchase-left{padding:44px}
+    .purchase-right{border-top:0;border-left:1px dashed var(--line);padding:44px 36px;display:flex;flex-direction:column;justify-content:center}
+    .sticky-cta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top"><span class="brand-mark">W</span><span>WorkBuddy</span></a>
+    <a class="header-cta" href="#purchase">获取模板包</a>
+  </div>
+</header>
+
+<!-- 1. Hero -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">WorkBuddy 建站模板包 · 新手友好</span>
+      <h1>用 WorkBuddy 做出你的<br><span class="hl">第一个能收钱的网站</span></h1>
+      <p class="hero-sub">9.9 元模板包，含需求清单 + 部署教程 + 3 个页面结构</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#purchase">
+          9.9 元获取模板包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#free">先领免费清单</a>
+      </div>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>无需写代码</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>照着做就能上线</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>一次买，长期用</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-window">
+        <div class="mock-bar"><i></i><i></i><i></i><span>mysite.workbuddy.link</span></div>
+        <div class="mock-page">
+          <div class="mock-nav"><b>我的小店</b><span>首页&nbsp;&nbsp;产品&nbsp;&nbsp;联系</span></div>
+          <div class="mock-banner">这是我做的第一个网站 🎉</div>
+          <div class="mock-line long"></div>
+          <div class="mock-line short"></div>
+          <div class="mock-btn">立即购买</div>
+          <div class="mock-prod"><div></div><div></div><div></div></div>
+        </div>
+        <div class="mock-toast"><span class="dot"></span>收到一笔 ¥9.9</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 问题描述 -->
+<section class="section section-alt" id="problems">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">你是不是也卡在这里</span>
+      <h2>想做网站，但总迈不出第一步</h2>
+      <p>大多数人的顾虑其实都有现成的解法。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-box tone-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+        </div>
+        <h3>不会代码</h3>
+        <p>一看到编辑器就头大？模板把页面结构、文案和图片位都列好了，你要做的只是填空。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box tone-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2-.7-3 0zM12 15l-3-3a22 22 0 0 1 7-6c2-1 4.5-1 6-1 0 1.5 0 4-1 6a22 22 0 0 1-6 7l-3-3zM9 12H5s.5-3 3-4M12 15v4s3-.5 4-3"/></svg>
+        </div>
+        <h3>怕部署</h3>
+        <p>域名、服务器、HTTPS 听起来就复杂。10 步截图教程带你走一遍，第一次也能顺利上线。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box tone-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>怕做出来没人看</h3>
+        <p>页面上线不等于有人来。3 套页面结构自带转化思路，让你的页面有人看、有人点、有人买。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 模板包含什么 -->
+<section class="section" id="includes">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">一套模板，把坑都替你填好</span>
+      <h2>打开就能照着做</h2>
+      <p>不需要灵感，也不需要技术背景，按清单逐项完成即可。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-box tone-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        </div>
+        <h3>需求清单 PDF</h3>
+        <p>建站前该想清楚的问题，全部整理成一份可打印的清单，逐项勾选不遗漏。</p>
+        <span class="tag">PDF · 可打印</span>
+      </article>
+      <article class="card">
+        <div class="icon-box tone-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M8 13l2 2 3-3M8 18h8"/></svg>
+        </div>
+        <h3>部署 10 步截图</h3>
+        <p>从零到上线，每一步都有截图对照，卡住时翻一翻就能找到位置。</p>
+        <span class="tag">截图 · 手把手</span>
+      </article>
+      <article class="card">
+        <div class="icon-box tone-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg>
+        </div>
+        <h3>3 个页面结构</h3>
+        <p>落地页、产品详情页、关于页三种常用结构，直接套用就能拼出完整网站。</p>
+        <span class="tag">落地页 / 详情 / 关于</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 免费钩子 -->
+<section class="section hook" id="free">
+  <div class="container">
+    <div class="hook-box">
+      <div class="hook-copy">
+        <div class="hook-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M3 12v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M12 8C10 8 7 7.5 7 5.5 7 4 8 3 9.5 3 11 3 12 5 12 8zM12 8c2 0 5-.5 5-2.5C17 4 16 3 14.5 3 13 3 12 5 12 8z"/></svg>
+        </div>
+        <h2>先别急着买，领份免费的</h2>
+        <p class="hook-desc">留下邮箱，免费领取《建站需求清单》简版，先看看做个网站到底要想清楚哪些事。</p>
+      </div>
+      <!-- 纯静态说明：此表单无后端。正式使用时，将 form 的 action 指向表单服务（如 Formspree）或自建接口即可。 -->
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="form-row">
+          <input type="email" id="lead-email" name="email" placeholder="输入你的邮箱地址" aria-label="邮箱地址" autocomplete="email" required>
+          <button type="submit" class="btn btn-primary">免费领取</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-note">演示页面：需接入表单服务后才会真正发送邮件。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 购买区 -->
+<section class="section purchase" id="purchase">
+  <div class="container">
+    <div class="purchase-box">
+      <div class="purchase-left">
+        <span class="kicker">限时优惠价</span>
+        <h2>一次买断，永久使用</h2>
+        <div class="price"><span class="cur">¥</span><span class="num">9.9</span><span class="unit">/ 套</span></div>
+        <p class="price-note">包含下列全部内容，无后续费用</p>
+        <ul class="buy-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>需求清单 PDF</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>部署 10 步截图教程</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 个可直接套用的页面结构</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>后续更新免费获取</li>
+        </ul>
+        <a class="btn btn-accent btn-lg" href="#qr">扫码付款后获取模板包</a>
+      </div>
+      <div class="purchase-right" id="qr">
+        <p class="qr-title">微信扫码支付 ¥9.9</p>
+        <!-- 收款码占位：把下方整个 .qr-placeholder 替换为 <img class="qr-img" src="wechat-qrcode.png" alt="微信收款码"> 即可 -->
+        <div class="qr-placeholder" role="img" aria-label="微信收款码图片占位区域">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+          <span>在此放置<br>微信收款码</span>
+          <small>替换此占位块即可</small>
+        </div>
+        <p class="qr-hint">付款后截图或留言，模板包将发送到你的邮箱</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 常见问题 -->
+<section class="section section-alt" id="faq">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <span class="kicker">常见问题</span>
+      <h2>还有疑问？</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>这个网站需要服务器吗？</summary>
+        <div class="faq-body">不需要自己购买或维护服务器。用 WorkBuddy 做好的网站是<strong>静态页面</strong>，可以直接一键发布，也可以用免费的静态托管平台上线。你只需按教程操作，域名解析和 HTTPS 都会处理好。</div>
+      </details>
+      <details class="faq-item">
+        <summary>不会代码能用吗？</summary>
+        <div class="faq-body">完全可以。模板包里已经写明每个页面要放什么、文案怎么写、图片放在哪里，你只需要按清单填空并跟着 10 步截图完成发布。<strong>全程不需要写代码</strong>，遇到问题也可以对照截图逐步排查。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" href="#top"><span class="brand-mark">W</span><span>WorkBuddy</span></a>
+    <p>用 WorkBuddy，把想法变成能收钱的网站。</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn btn-primary btn-lg" href="#purchase">9.9 元获取模板包</a>
+</div>
+
+<script>
+  // 邮箱表单：纯静态演示，提交后做格式校验并给出反馈。
+  // 正式上线时，把表单 action 指向你的表单服务地址，或在此处用 fetch 提交到接口。
+  (function () {
+    var form = document.getElementById('lead-form');
+    var input = document.getElementById('lead-email');
+    var msg = document.getElementById('form-msg');
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = input.value.trim();
+      if (!re.test(value)) {
+        msg.textContent = '请输入有效的邮箱地址。';
+        msg.style.color = '#b91c1c';
+        msg.style.background = '#fef2f2';
+        msg.style.borderColor = '#fecaca';
+        msg.classList.add('show');
+        input.focus();
+        return;
+      }
+      msg.textContent = '已收到：' + value + '（演示效果，接入表单服务后即可真正收件）';
+      msg.style.color = '#15803d';
+      msg.style.background = '#f0fdf4';
+      msg.style.borderColor = '#bbf7d0';
+      msg.classList.add('show');
+      form.reset();
+    });
+
+    // 到达购买区时隐藏底部悬浮按钮，避免遮挡收款码
+    var sticky = document.getElementById('sticky-cta');
+    var purchase = document.getElementById('purchase');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        sticky.classList.toggle('hide', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(purchase);
+    }
+  })();
+</script>
+</body>
+</html>
